@@ -7,7 +7,7 @@
 
 ✅ Estructura monorepo creada:
    • venv/ - Entorno virtual listo
-   • backend/ - Proyecto Django 5.1 completo
+   • backend/ - Proyecto Django 5.2 completo
    • frontend/ - Estructura para Flet (Fase 2)
    • docs/ - Documentación
 
@@ -103,7 +103,7 @@ OPCIÓN 2: Setup Manual Paso a Paso
    pip install -r requirements.txt
 
    ⚠️ Si hay problemas de proxy/red:
-   pip install Django==5.1 --no-index
+   pip install Django==5.2.20 --no-index
    (Luego instala otros paquetes cuando haya conexión)
 
 4️⃣ Entrar en backend
