@@ -10,7 +10,7 @@ echo "║   Status Check & Installation Guide       ║"
 echo "╚════════════════════════════════════════════╝"
 echo ""
 
-cd /home/rolando/Documentos/Kyros
+cd "$(dirname "$0")"
 
 # Check venv
 echo "🔍 Verificando entorno virtual..."
