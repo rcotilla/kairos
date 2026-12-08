@@ -191,7 +191,7 @@ pytest backend/apps/core/tests.py -v
 
 ## 📦 Dependencias Principales (Fase 1)
 
-- **Django 5.1** - Framework web
+- **Django 5.2 LTS** - Framework web
 - **djangorestframework** - API REST
 - **django-cors-headers** - CORS support
 - **djangorestframework-simplejwt** - Autenticación JWT

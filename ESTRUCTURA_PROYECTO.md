@@ -228,8 +228,8 @@
 - WeasyPrint (PDF) - requirements.txt
 
 📦 **Dependencias en requirements.txt**
-- Django 5.1
-- djangorestframework 3.14
+- Django 5.2 LTS
+- djangorestframework 3.18.3
 - djangorestframework-simplejwt
 - django-cors-headers
 - psycopg2 (PostgreSQL)
