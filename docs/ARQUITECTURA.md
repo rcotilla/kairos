@@ -15,7 +15,7 @@ El frontend Flet de `frontend/` es un demo separado. No forma parte del flujo pr
 ## Estructura del repositorio
 
 ```text
-Kyros/
+Kairos/
 ├── backend/
 │   ├── kairos/                 # Configuración Django (settings, urls, wsgi, asgi)
 │   ├── apps/
