@@ -23,7 +23,7 @@ def test_templates_use_patched_bootstrap_assets():
 
 
 def test_docs_have_no_vulnerable_django_pin():
-    for rel in ("README.md", "ESTRUCTURA_PROYECTO.md", "INICIO.md"):
+    for rel in ("README.md", "docs/ARQUITECTURA.md", "docs/ROADMAP.md"):
         text = _read(rel)
         assert "Django 5.1" not in text, rel
         assert "Django==5.1" not in text, rel

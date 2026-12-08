@@ -109,11 +109,11 @@ echo "🔍 Verificando archivos de configuración..."
 configs=(
     "requirements.txt"
     "README.md"
-    "ESTRUCTURA_PROYECTO.md"
+    "docs/ARQUITECTURA.md"
     ".gitignore"
     "setup.sh"
     "setup_complete.sh"
-    "docs/FASE_3.md"
+    "docs/ROADMAP.md"
     "frontend/README.md"
 )
 
@@ -176,6 +176,6 @@ fi
 echo ""
 echo "📚 Para más información, ver:"
 echo "  • README.md - Documentación general"
-echo "  • ESTRUCTURA_PROYECTO.md - Estructura detallada"
-echo "  • docs/FASE_3.md - Features futuras"
+echo "  • docs/ARQUITECTURA.md - Estructura y arquitectura"
+echo "  • docs/ROADMAP.md - Trabajo futuro"
 echo ""
