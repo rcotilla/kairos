@@ -1,234 +1,168 @@
-# KAIROS - Software de gestión de la gestoría KAIROS
+# KAIROS
 
-Software a medida para la gestión integral de la gestoría KAIROS: extranjería, marcas, constituciones y otros trámites. Construido con **Python Full-Stack**.
+Software a medida para la gestión interna de la gestoría KAIROS: clientes, expedientes, documentos, tareas y acceso por roles.
 
-## 🎯 Objetivo
+El proyecto combina un backend Django con API REST, un panel web de trabajo y una landing pública. El frontend Flet incluido en `frontend/` es un demo independiente y todavía no está integrado con el backend.
 
-Facilitar la gestión de expedientes y trámites de la gestoría KAIROS a través de un sistema modular y escalable, con roles diferenciados (Cliente, Gestor, Administrativo) y seguimiento integral de trámites.
+## Estado actual
 
-## 🏗️ Estructura del Proyecto
+- Backend Django con aplicaciones para clientes, procesos, documentos, tareas, panel y landing.
+- API REST versionada bajo `/api/v1/` con autenticación JWT.
+- Panel web con vistas diferenciadas para gestor, operador y cliente.
+- Landing pública con formulario de contacto y login por sesión.
+- Generación de PDF opcional mediante WeasyPrint. La dependencia no está incluida en `requirements.txt`, por lo que los endpoints de PDF responden `503` hasta instalarla.
+- Frontend Flet de ejemplo, sin autenticación ni llamadas al backend.
 
-```
-Kyros/
-├── venv/                    # Entorno virtual Python
-├── backend/                 # Proyecto Django
-│   ├── kairos/             # Configuración del proyecto
-│   ├── apps/               # Aplicaciones Django
-│   │   ├── core/           # Autenticación y usuarios
-│   │   ├── documents/      # Gestión de documentos
-│   │   ├── tasks/          # Gestión de tareas
-│   │   └── landing/        # Landing page
-│   ├── templates/          # Templates HTML
-│   ├── static/             # Archivos estáticos (CSS, JS, imágenes)
-│   ├── media/              # Archivos subidos por usuarios
-│   ├── logs/               # Logs de la aplicación
-│   ├── manage.py           # Utilidad de gestión de Django
-│   └── db.sqlite3          # Base de datos (desarrollo)
-├── frontend/               # App Flet (Fase 2)
-├── docs/                   # Documentación del proyecto
-├── requirements.txt        # Dependencias Python
-├── setup.sh               # Script de inicialización
-├── .gitignore             # Archivos a ignorar en git
-└── hoja_de_ruta.txt       # Especificación del proyecto
-```
+## Stack
 
-## 📋 Fase de Desarrollo
+| Componente | Versión / uso |
+|---|---|
+| Python | 3.13 (CI) / 3.14 (entorno local) |
+| Django | 5.2 LTS |
+| Django REST Framework | 3.18 |
+| Autenticación API | JWT con `djangorestframework-simplejwt` |
+| Base de datos de desarrollo | SQLite (`backend/db.sqlite3`) |
+| UI web | Bootstrap 5.3 e iconos Bootstrap Icons |
+| PDF | WeasyPrint (opcional, no instalado por defecto) |
+| Frontend demo | Flet 0.86+ |
 
-### Fase 1: MVP - Gestión de Procesos (✅ ACTIVA)
-- [x] Estructura Django inicial
-- [x] Modelos: User, Role, UserProfile, Audit
-- [x] Modelos: Client, Process, ProcessType
-- [x] Landing page con Bootstrap
-- [x] Django Admin configurado
-- [ ] API REST para procesos
-- [ ] Autenticación JWT
-- [ ] Vistas por rol: Cliente, Gestor, Administrativo
+Las dependencias Python están centralizadas en `backend/requirements.txt`; el `requirements.txt` de la raíz solo lo referencia.
 
-#### Fases Futuras (Documentadas, no activas en Fase 1)
-- **Fase 2**: Portal web interactivo + Notificaciones
-- **Fase 3**: Automatización avanzada, PDFs, almacenamiento cloud
+## Puesta en marcha
 
-*Nota: Las Fases 2 y 3 se implementarán de forma incremental. Por ahora, enfoque en Fase 1.*
+### 1. Crear y activar el entorno virtual
 
-## 🚀 Instalación y Setup
-
-### Prerrequisitos
-- Python 3.10+
-- pip
-- git
-
-### Pasos de Instalación
-
-#### 1. Clonar/Descargar el proyecto
 ```bash
-cd /home/rolando/Documentos/Kyros
-```
-
-#### 2. Activar el entorno virtual
-```bash
+python3 -m venv venv
 source venv/bin/activate
 ```
 
-#### 3. Instalar dependencias (cuando haya conexión a internet)
+### 2. Instalar dependencias
+
 ```bash
 pip install -r requirements.txt
 ```
 
-#### 4. Realizar migraciones de base de datos
+### 3. Preparar la base de datos
+
 ```bash
 cd backend
 python manage.py migrate
-```
-
-#### 5. Crear superusuario (admin)
-```bash
 python manage.py createsuperuser
 ```
 
-Sigue los pasos y proporciona:
-- Username: (ej: admin)
-- Email: (ej: admin@kairos.local)
-- Password: (ej: secreto123)
+### 4. Crear roles y asignar el perfil del administrador
 
-#### 6. Inicializar datos de Fase 1
+El sistema usa `Role` y `UserProfile`. Un superusuario sin perfil no puede entrar al panel. Después de crear el superusuario, ejecutá desde `backend/`:
+
 ```bash
-python manage.py loaddata initial_roles
+python manage.py shell -c "
+from django.contrib.auth.models import User
+from apps.core.models import Role, UserProfile
+for name in ('client', 'manager', 'operator', 'admin'):
+    Role.objects.get_or_create(name=name)
+user = User.objects.filter(is_superuser=True).order_by('id').first()
+UserProfile.objects.get_or_create(user=user, defaults={'role': Role.objects.get(name='admin')})
+"
 ```
 
-#### 7. Ejecutar servidor de desarrollo
+### 5. Ejecutar el servidor
+
 ```bash
 python manage.py runserver
 ```
 
-El servidor estará disponible en: http://localhost:8000
+La aplicación queda disponible en `http://127.0.0.1:8000/`. Para usar otro puerto:
 
-## 📚 Acceso a la Aplicación
-
-### Landing Page
-- **URL**: http://localhost:8000/
-- **Descripción**: Página pública de bienvenida
-
-### Django Admin (Panel de Administración)
-- **URL**: http://localhost:8000/admin/
-- **Usuario**: admin
-- **Contraseña**: (la que configuraste en createsuperuser)
-
-### API REST (Fase 1)
-- **Base URL**: http://localhost:8000/api/
-- **Endpoints**:
-  - `POST /api/token/` - Obtener token JWT con credenciales
-  - `GET /api/user/profile/` - Perfil del usuario actual
-  - `GET /api/roles/` - Listar roles disponibles
-  - `GET /api/clients/` - Listar clientes (según permisos)
-  - `POST /api/clients/` - Crear nuevo cliente
-  - `GET /api/processes/` - Listar procesos/expedientes
-  - `POST /api/processes/` - Crear nuevo proceso
-  - `GET /api/process-types/` - Tipos de procesos (Extranjería, Marcas, etc)
-
-## 🔧 Configuración
-
-### Variables de Entorno
-Crear archivo `.env` en la raíz del proyecto:
-
-```env
-DEBUG=True
-SECRET_KEY=tu-clave-secreta-aqui
-ALLOWED_HOSTS=localhost,127.0.0.1
-
-# Database
-DB_ENGINE=django.db.backends.sqlite3
-DB_NAME=db.sqlite3
-
-# Email (para Fase 3)
-EMAIL_BACKEND=django.core.mail.backends.console.EmailBackend
-EMAIL_HOST=smtp.gmail.com
-EMAIL_PORT=587
-EMAIL_HOST_USER=tu-email@gmail.com
-EMAIL_HOST_PASSWORD=tu-contraseña
-
-# AWS S3 (para Fase 3)
-USE_S3=False
-AWS_ACCESS_KEY_ID=
-AWS_SECRET_ACCESS_KEY=
-AWS_STORAGE_BUCKET_NAME=
+```bash
+python manage.py runserver 8001
 ```
 
-## 📝 Roles y Permisos (Fase 1)
+## Accesos
 
-| Rol | Descripción | Permisos |
-|-----|-------------|----------|
-| **Cliente** | Solicitante de trámites | Ver propios procesos, contactar gestor, descargar documentos |
-| **Gestor** | Gestor profesional | Ver todos los procesos, gestionar clientes, crear expedientes, asignar tareas |
-| **Administrativo** | Soporte administrativo | Datos de clientes, documentación, reportes, soporte general |
-| **Admin** | Administrador del sistema | Acceso total a Django Admin, configuración, usuarios |
+| Destino | URL |
+|---|---|
+| Landing pública | `/` |
+| Login web | `/login/` |
+| Panel de trabajo | `/panel/` |
+| Django Admin | `/admin/` |
+| API REST | `/api/v1/` |
 
-## 🛠️ Desarrollo
+El login web redirige según el rol del `UserProfile`:
 
-### Crear una nueva aplicación Django
+- `admin` y `manager` → `/panel/`
+- `operator` → `/panel/operador/`
+- `client` → `/panel/mis-procesos/`
+
+## Roles
+
+| Rol | Uso |
+|---|---|
+| `client` | Consulta sus procesos y documentos, y accede a su perfil. |
+| `manager` | Gestiona clientes, expedientes, pasos, documentos y plantillas. |
+| `operator` | Trabaja sobre tareas asignadas y sube documentos. |
+| `admin` | Acceso completo al panel y al Django Admin. |
+
+## API REST
+
+La API usa autenticación JWT. Los endpoints de token son:
+
+- `POST /api/v1/auth/token/`
+- `POST /api/v1/auth/token/refresh/`
+
+Enviar el token en cada request:
+
+```http
+Authorization: Bearer <access_token>
+```
+
+Los routers de la API están montados con un prefijo por aplicación. Las rutas principales son:
+
+| Recurso | Ruta base |
+|---|---|
+| Usuarios y roles | `/api/v1/auth/` |
+| Clientes | `/api/v1/clients/clients/` |
+| Procesos | `/api/v1/processes/processes/` |
+| Tipos de proceso | `/api/v1/processes/process-types/` |
+| Documentos | `/api/v1/documents/documents/` |
+| Tareas | `/api/v1/tasks/tasks/` |
+| Generación de documentos | `/api/v1/docgen/` |
+
+Acciones adicionales relevantes:
+
+- `GET /api/v1/auth/user/profile/`
+- `POST /api/v1/auth/user/change_password/`
+- `GET /api/v1/clients/clients/my_clients/`
+- `GET /api/v1/clients/clients/{id}/processes/`
+- `GET /api/v1/clients/clients/{id}/documents/`
+- `GET /api/v1/clients/clients/{id}/pdf/`
+- `GET /api/v1/processes/processes/by_status/`
+- `GET /api/v1/processes/processes/{id}/documents/`
+- `GET /api/v1/processes/processes/{id}/pdf/`
+- `POST /api/v1/processes/processes/{id}/add_step/`
+- `GET /api/v1/documents/documents/my_documents/`
+
+La API navegable de DRF está disponible en `/api/v1/auth/api-auth/`.
+
+## Pruebas
+
+Desde la raíz del repositorio:
+
 ```bash
 cd backend
-python manage.py startapp nombre_app
+../venv/bin/python -m pytest
 ```
 
-### Crear migraciones
-```bash
-python manage.py makemigrations
-python manage.py migrate
-```
+La suite cubre modelos, API, panel, landing y reglas de dependencias. El test `backend/apps/core/tests/test_dependency_hygiene.py` verifica que la documentación y las plantillas no vuelvan a fijar versiones vulnerables.
 
-### Limpiar caché y archivos temporales
-```bash
-find . -type d -name __pycache__ -exec rm -r {} +
-find . -type f -name "*.pyc" -delete
-```
+## Documentación
 
-## 🧪 Testing (Fase 2)
+- [`docs/ARQUITECTURA.md`](docs/ARQUITECTURA.md) — aplicaciones, modelos, rutas, autenticación, archivos y limitaciones actuales.
+- [`docs/ROADMAP.md`](docs/ROADMAP.md) — ideas y trabajo futuro, separados de lo ya implementado.
+- [`frontend/README.md`](frontend/README.md) — alcance y ejecución del demo Flet.
 
-```bash
-pytest backend/
-pytest backend/apps/core/tests.py -v
-```
+## Contacto
 
-## 📦 Dependencias Principales (Fase 1)
+- Email: `info@kairos.local`
 
-- **Django 5.2 LTS** - Framework web
-- **djangorestframework** - API REST
-- **django-cors-headers** - CORS support
-- **djangorestframework-simplejwt** - Autenticación JWT
-- **psycopg2-binary** - Driver PostgreSQL
-- **django-environ** - Gestión de variables de entorno
-
-Ver `requirements.txt` para la lista completa.
-
-## 🚢 Deployment (Producción)
-
-### Usando Gunicorn + Nginx
-
-1. Configurar variables de entorno en producción
-2. Ejecutar migraciones
-3. Recopilar archivos estáticos: `python manage.py collectstatic`
-4. Iniciar Gunicorn: `gunicorn kairos.wsgi:application --bind 0.0.0.0:8000`
-5. Configurar Nginx como proxy inverso
-
-## 📖 Documentación Adicional
-
-- [Django Documentation](https://docs.djangoproject.com/)
-- [Django REST Framework](https://www.django-rest-framework.org/)
-- [Flet Documentation](https://flet.dev/) (para Fase 2)
-
-## 🤝 Contribución
-
-Este es un proyecto en desarrollo. Las contribuciones son bienvenidas.
-
-## 📄 Licencia
-
-Proyecto privado - KAIROS 2024
-
-## 👥 Contacto
-
-- Email: info@kairos.local
-- Teléfono: +54 (11) 0000-0000
-
----
-
-**Estado Actual**: Fase 1 en progreso - Estructura base completa, pendiente instalación de dependencias y pruebas.
+Proyecto privado de la gestoría KAIROS.
