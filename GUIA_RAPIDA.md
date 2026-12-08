@@ -11,7 +11,7 @@ Kyros/
 
 ---
 
-## 🎯 Ejecutar la Plataforma Completa
+## 🎯 Ejecutar la aplicación completa
 
 ### 1️⃣ Iniciar Backend (Django API)
 
@@ -295,6 +295,6 @@ uv pip install flet>=0.86.5
 
 ---
 
-**KAIROS - Plataforma de Gestión de Procesos de Gestoría**
+**KAIROS - Software de gestión de la gestoría KAIROS**
 *Última actualización: 2026-08-13*
 *Versión: 0.1.0*

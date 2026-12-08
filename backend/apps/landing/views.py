@@ -17,8 +17,8 @@ class LandingView(View):
 
     def get(self, request):
         context = {
-            'title': 'KAIROS - Plataforma de Gestión de Procesos',
-            'description': 'Solución integral para la gestión de procesos de gestoría.',
+            'title': 'KAIROS - Software de gestión de la gestoría KAIROS',
+            'description': 'Software a medida para la gestión de trámites, documentación y tareas de la gestoría KAIROS.',
         }
         return render(request, 'landing/index.html', context)
 
@@ -32,7 +32,7 @@ class ContactView(View):
         message = request.POST.get('mensaje', '').strip()
 
         if not all([name, email, message]):
-            messages.error(request, _('Por favor completá todos los campos.'))
+            messages.error(request, _('Por favor completa todos los campos.'))
             return self._redirect_home_with_contact_fragment()
 
         ip_address = request.META.get('HTTP_X_FORWARDED_FOR')
@@ -67,7 +67,7 @@ class LoginView(View):
         password = request.POST.get('password', '')
 
         if not username or not password:
-            messages.error(request, _('Por favor ingresá usuario y contraseña.'))
+            messages.error(request, _('Por favor ingresa usuario y contraseña.'))
             return redirect('landing:home')
 
         user = authenticate(request, username=username, password=password)
@@ -90,7 +90,7 @@ class LoginView(View):
                 # Fallback
                 return redirect('panel:home')
             else:
-                messages.error(request, _('Tu cuenta está desactivada. Contactá al administrador.'))
+                messages.error(request, _('Tu cuenta está desactivada. Contacta al administrador.'))
         else:
             messages.error(request, _('Usuario o contraseña incorrectos.'))
 

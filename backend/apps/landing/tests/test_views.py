@@ -128,6 +128,34 @@ class TestContactView:
 
 
 @pytest.mark.django_db
+class TestLandingView:
+    """The landing page renders its marketing sections and login entry points."""
+
+    def test_landing_renders_key_sections(self, client):
+        response = client.get(reverse('landing:home'))
+        assert response.status_code == 200
+        assert 'landing/index.html' in [t.name for t in response.templates]
+
+        html = response.content.decode()
+        # Section anchors used by the nav links.
+        assert 'id="features"' in html
+        assert 'id="about"' in html
+        assert 'id="contacto"' in html
+        # The section links live in the centered navbar group.
+        assert 'navbar-center' in html
+        # Contact form posts to the contact view.
+        assert reverse('landing:contact') in html
+
+    def test_anonymous_ctas_open_login_modal_not_admin(self, client):
+        response = client.get(reverse('landing:home'))
+        html = response.content.decode()
+        # Hero and CTA must trigger the in-page login modal.
+        assert 'data-bs-target="#loginModal"' in html
+        # An anonymous visitor must not be sent to the Django admin login.
+        assert 'href="/admin/"' not in html
+
+
+@pytest.mark.django_db
 class TestCSRFEnforcement:
     """POSTs to login are rejected with 403 when CSRF is enforced."""
 

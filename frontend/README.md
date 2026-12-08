@@ -1,6 +1,6 @@
 # KAIROS Frontend - Aplicación Web con Flet
 
-Plataforma de Gestión de Procesos de Gestoría - Frontend construido con **Flet**.
+Software de gestión de la gestoría KAIROS - Frontend construido con **Flet**.
 
 ## 🚀 Inicio Rápido
 
@@ -361,5 +361,5 @@ Para problemas con Flet, consulta:
 
 ---
 
-*Parte del proyecto KAIROS - Plataforma de Gestión de Procesos de Gestoría*
+*Parte del proyecto KAIROS - Software de gestión de la gestoría KAIROS*
 *Versión: 0.1.0 | Última actualización: 2026-08-13*

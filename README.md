@@ -1,10 +1,10 @@
-# KAIROS - Plataforma de Gestión de Procesos de Gestoría
+# KAIROS - Software de gestión de la gestoría KAIROS
 
-Plataforma profesional para la gestión integral de procesos de gestoría: extranjería, marcas, constituciones y otros trámites. Construida con **Python Full-Stack**.
+Software a medida para la gestión integral de la gestoría KAIROS: extranjería, marcas, constituciones y otros trámites. Construido con **Python Full-Stack**.
 
 ## 🎯 Objetivo
 
-Facilitar la gestión de expedientes y procesos de gestoría a través de una plataforma modular y escalable, con roles diferenciados (Cliente, Gestor, Administrativo) y seguimiento integral de trámites.
+Facilitar la gestión de expedientes y trámites de la gestoría KAIROS a través de un sistema modular y escalable, con roles diferenciados (Cliente, Gestor, Administrativo) y seguimiento integral de trámites.
 
 ## 🏗️ Estructura del Proyecto
 

@@ -1,5 +1,7 @@
 # 📋 Estructura del Proyecto KAIROS
 
+Software a medida de la gestoría KAIROS.
+
 ## Arquitectura General
 
 ```
