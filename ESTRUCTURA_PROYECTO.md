@@ -1,4 +1,4 @@
-📦 KAIROS - Plataforma de Gestión de Procesos de Gestoría
+📦 KAIROS - Software de gestión de la gestoría KAIROS
 ═════════════════════════════════════════════════════════
 
 ## 📂 Árbol de Directorios - Fase 1

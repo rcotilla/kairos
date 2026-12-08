@@ -1,66 +1,207 @@
 {% extends "base.html" %}
+{% load static %}
 
-{% block title %}KAIROS - Inicio{% endblock %}
+{% block title %}KAIROS - Software de gestión de la gestoría KAIROS{% endblock %}
+
+{% block meta_description %}KAIROS es el software de gestión a medida de la gestoría KAIROS: trámites, documentación y tareas en un sistema privado.{% endblock %}
+
+{% block body_class %}landing-page{% endblock %}
+
+{% block nav_center %}
+<ul class="navbar-nav navbar-center">
+    <li class="nav-item"><a class="nav-link" href="#features">Funciones</a></li>
+    <li class="nav-item"><a class="nav-link" href="#about">La gestoría</a></li>
+    <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
+</ul>
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<link rel="stylesheet" href="{% static 'css/landing.css' %}">
+{% endblock %}
 
 {% block content %}
 <!-- Hero Section -->
 {% include "landing/sections/header.html" %}
 
 <!-- Features Section -->
-<section class="py-5">
+<section class="landing-section" id="features">
     <div class="container">
-        <h2 class="text-center mb-5">Características Principales</h2>
+        <span class="section-eyebrow">Software interno</span>
+        <h2 class="section-title h1">Funciones del sistema</h2>
+        <p class="section-subtitle">
+            Las herramientas con las que la gestoría KAIROS trabaja a diario.
+        </p>
 
-        <div class="row">
-            <div class="col-md-4 mb-4">
-                <div class="card h-100">
-                    <div class="card-body text-center">
-                        <h3 class="card-title" style="font-size: 2em;">📋</h3>
-                        <h5 class="card-title">Gestión de Procesos</h5>
-                        <p class="card-text">Seguimiento integral de expedientes y trámites con historial completo.</p>
-                    </div>
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-4">
+                <div class="feature-card">
+                    <span class="feature-icon" aria-hidden="true"><i class="bi bi-diagram-3"></i></span>
+                    <h3>Seguimiento de trámites</h3>
+                    <p>Expedientes y procesos con historial de cada paso de la gestión.</p>
                 </div>
             </div>
 
-            <div class="col-md-4 mb-4">
-                <div class="card h-100">
-                    <div class="card-body text-center">
-                        <h3 class="card-title" style="font-size: 2em;">👥</h3>
-                        <h5 class="card-title">Gestión de Clientes</h5>
-                        <p class="card-text">Base de datos centralizada de clientes con información de contacto y documentación.</p>
-                    </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="feature-card">
+                    <span class="feature-icon" aria-hidden="true"><i class="bi bi-people"></i></span>
+                    <h3>Fichas de clientes</h3>
+                    <p>Datos de contacto y documentación de los clientes de la gestoría.</p>
                 </div>
             </div>
 
-            <div class="col-md-4 mb-4">
-                <div class="card h-100">
-                    <div class="card-body text-center">
-                        <h3 class="card-title" style="font-size: 2em;">🔐</h3>
-                        <h5 class="card-title">Control de Acceso</h5>
-                        <p class="card-text">Roles diferenciados (Cliente, Gestor, Administrativo) con permisos granulares.</p>
-                    </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="feature-card">
+                    <span class="feature-icon" aria-hidden="true"><i class="bi bi-folder2-open"></i></span>
+                    <h3>Documentación</h3>
+                    <p>Carga y consulta de documentos vinculados a cada trámite.</p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="feature-card">
+                    <span class="feature-icon" aria-hidden="true"><i class="bi bi-file-earmark-text"></i></span>
+                    <h3>Generación de documentos</h3>
+                    <p>Contratos, cartas y poderes generados desde las plantillas de la gestoría.</p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="feature-card">
+                    <span class="feature-icon" aria-hidden="true"><i class="bi bi-check2-square"></i></span>
+                    <h3>Tareas internas</h3>
+                    <p>Asignación de tareas y control del avance de cada gestión del equipo.</p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="feature-card">
+                    <span class="feature-icon" aria-hidden="true"><i class="bi bi-shield-lock"></i></span>
+                    <h3>Acceso privado</h3>
+                    <p>Roles diferenciados para el equipo de la gestoría y sus clientes.</p>
                 </div>
             </div>
         </div>
     </div>
 </section>
 
-<!-- Info Section -->
-<section class="py-5 bg-light">
+<!-- About Section -->
+<section class="landing-section alt" id="about">
     {% include "landing/sections/about.html" %}
 </section>
 
 <!-- CTA Section -->
-<section class="py-5">
-    <div class="container text-center">
-        <h2 class="mb-4">¿Listo para comenzar?</h2>
-        <p class="lead mb-4">Accede al sistema para gestionar tus documentos y procesos de manera eficiente.</p>
-        <a href="{% url 'admin:index' %}" class="btn btn-primary btn-lg">Acceder Ahora</a>
+<section class="landing-section">
+    <div class="container">
+        <div class="cta-panel">
+            <h2>Acceso al sistema</h2>
+            <p>Ingresa con tus credenciales para consultar trámites, documentación y tareas.</p>
+            {% if user.is_authenticated %}
+            <a href="{% url 'panel:home' %}" class="btn btn-light btn-lg fw-semibold">Ir al panel</a>
+            {% else %}
+            <button type="button" class="btn btn-light btn-lg fw-semibold"
+                    data-bs-toggle="modal" data-bs-target="#loginModal">Ingresar</button>
+            {% endif %}
+        </div>
     </div>
 </section>
 
 <!-- Contact Section -->
- <section class="py-5 bg-light">
+<section class="landing-section alt" id="contacto">
     {% include "landing/sections/contact.html" %}
 </section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    (function () {
+        var navbar = document.querySelector('body.landing-page nav.navbar');
+        if (!navbar) {
+            return;
+        }
+
+        // The navbar appears only when the hero actions leave the viewport.
+        var heroActions = document.querySelector('.hero-actions');
+        if (heroActions && 'IntersectionObserver' in window) {
+            var heroObserver = new IntersectionObserver(function (entries) {
+                entries.forEach(function (entry) {
+                    navbar.classList.toggle('navbar-visible', !entry.isIntersecting);
+                });
+            });
+            heroObserver.observe(heroActions);
+        } else {
+            navbar.classList.add('navbar-visible');
+        }
+
+        var links = Array.prototype.slice.call(
+            document.querySelectorAll('.navbar-center a.nav-link[href^="#"]')
+        );
+        var sections = links.map(function (link) {
+            return { link: link, el: document.querySelector(link.getAttribute('href')) };
+        }).filter(function (item) {
+            return item.el;
+        });
+
+        // Highlight the section currently in view.
+        var ticking = false;
+        function updateActive() {
+            ticking = false;
+            var offset = navbar.offsetHeight + 80;
+            var current = null;
+            sections.forEach(function (item) {
+                if (item.el.getBoundingClientRect().top <= offset) {
+                    current = item;
+                }
+            });
+            // The last section may not reach the offset when the page bottoms out.
+            if (sections.length && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
+                current = sections[sections.length - 1];
+            }
+            sections.forEach(function (item) {
+                var active = item === current;
+                item.link.classList.toggle('active', active);
+                if (active) {
+                    item.link.setAttribute('aria-current', 'location');
+                } else {
+                    item.link.removeAttribute('aria-current');
+                }
+            });
+        }
+        function onScroll() {
+            if (!ticking) {
+                ticking = true;
+                window.requestAnimationFrame(updateActive);
+            }
+        }
+        window.addEventListener('scroll', onScroll, { passive: true });
+        window.addEventListener('resize', onScroll);
+        updateActive();
+
+        // On mobile, collapse the menu first and then scroll to the section so the
+        // layout shift from the collapsing menu doesn't offset the scroll target.
+        links.forEach(function (link) {
+            link.addEventListener('click', function (event) {
+                var target = document.querySelector(link.getAttribute('href'));
+                if (!target) {
+                    return;
+                }
+
+                var menu = document.getElementById('navbarNav');
+                var jump = function () {
+                    target.scrollIntoView();
+                    history.replaceState(null, '', link.getAttribute('href'));
+                    updateActive();
+                };
+
+                event.preventDefault();
+                if (menu.classList.contains('show')) {
+                    menu.addEventListener('hidden.bs.collapse', jump, { once: true });
+                    bootstrap.Collapse.getOrCreateInstance(menu).hide();
+                } else {
+                    jump();
+                }
+            });
+        });
+    })();
+</script>
 {% endblock %}

@@ -1,0 +1,356 @@
+/* Landing page styles — scoped to the marketing site; the panel keeps base.html defaults. */
+
+/* The navbar stays hidden while the hero actions are visible and slides in
+   once they leave the viewport. */
+body.landing-page nav.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1030;
+    transform: translateY(-100%);
+    visibility: hidden;
+    pointer-events: none;
+    transition: transform 0.25s ease, visibility 0s linear 0.25s;
+}
+
+body.landing-page nav.navbar.navbar-visible {
+    transform: translateY(0);
+    visibility: visible;
+    pointer-events: auto;
+    box-shadow: 0 1px 0 rgba(0, 0, 0, 0.12);
+    transition: transform 0.25s ease, visibility 0s;
+}
+
+/* Active section indicator. */
+body.landing-page .navbar-center .nav-link {
+    position: relative;
+}
+
+body.landing-page .navbar-center .nav-link.active {
+    color: #fff;
+    font-weight: 600;
+}
+
+body.landing-page .navbar-center .nav-link.active::after {
+    content: "";
+    position: absolute;
+    left: 0.5rem;
+    right: 0.5rem;
+    bottom: 0.2rem;
+    height: 2px;
+    border-radius: 2px;
+    background: #fff;
+}
+
+/* Center the section links between the brand and the account actions on desktop. */
+@media (min-width: 992px) {
+    body.landing-page nav.navbar > .container {
+        position: relative;
+    }
+
+    body.landing-page .navbar-center {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+    }
+}
+
+.landing-hero {
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(60rem 30rem at 15% -20%, rgba(96, 165, 250, 0.35), transparent 60%),
+        radial-gradient(50rem 30rem at 100% 0%, rgba(129, 140, 248, 0.30), transparent 55%),
+        linear-gradient(135deg, #1e3a8a 0%, #2563eb 55%, #1d4ed8 100%);
+    color: #fff;
+    padding: 6rem 0 5rem;
+    text-align: center;
+}
+
+.landing-hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+    background-size: 22px 22px;
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+.landing-hero .container {
+    position: relative;
+    z-index: 1;
+}
+
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4rem 0.9rem;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.10);
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    margin-bottom: 1.5rem;
+}
+
+.landing-hero h1 {
+    font-size: clamp(2.2rem, 5vw, 3.5rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+}
+
+.landing-hero .lead {
+    max-width: 40rem;
+    margin: 1.25rem auto 0;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 1.2rem;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-top: 2rem;
+}
+
+.hero-actions .btn {
+    padding: 0.75rem 1.75rem;
+    font-weight: 600;
+    border-radius: 0.6rem;
+}
+
+.hero-actions .btn-light {
+    color: #1e40af;
+}
+
+.hero-actions .btn-outline-light:hover {
+    color: #1e3a8a;
+}
+
+.hero-trust {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem 1.75rem;
+    margin-top: 2.5rem;
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 0.9rem;
+}
+
+.hero-trust span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.landing-section {
+    padding: 5rem 0;
+}
+
+.landing-section.alt {
+    background: #f8fafc;
+}
+
+.section-eyebrow {
+    display: block;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    margin-bottom: 0.75rem;
+}
+
+.section-title {
+    text-align: center;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin-bottom: 0.75rem;
+}
+
+.section-subtitle {
+    text-align: center;
+    color: #64748b;
+    max-width: 42rem;
+    margin: 0 auto 3rem;
+}
+
+.feature-card {
+    height: 100%;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.9rem;
+    background: #fff;
+    padding: 1.75rem;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 40px rgba(15, 23, 42, 0.10);
+    border-color: #bfdbfe;
+}
+
+.feature-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 0.75rem;
+    background: #eff6ff;
+    color: var(--primary-color);
+    font-size: 1.4rem;
+    margin-bottom: 1rem;
+}
+
+.feature-card h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.feature-card p {
+    color: #64748b;
+    margin-bottom: 0;
+    font-size: 0.95rem;
+}
+
+.about-panel {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 1rem;
+    padding: 2.5rem;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
+}
+
+.about-panel h2 {
+    font-weight: 700;
+}
+
+.about-panel p {
+    color: #475569;
+}
+
+.value-item {
+    display: flex;
+    gap: 0.85rem;
+    margin-top: 1.25rem;
+}
+
+.value-item i {
+    flex: 0 0 auto;
+    color: var(--primary-color);
+    font-size: 1.25rem;
+    margin-top: 0.15rem;
+}
+
+.value-item h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 0.15rem;
+}
+
+.value-item p {
+    margin-bottom: 0;
+    font-size: 0.92rem;
+}
+
+.cta-panel {
+    border-radius: 1.25rem;
+    padding: 3.5rem 2rem;
+    text-align: center;
+    color: #fff;
+    background:
+        radial-gradient(40rem 20rem at 80% -10%, rgba(129, 140, 248, 0.45), transparent 60%),
+        linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+}
+
+.cta-panel h2 {
+    font-weight: 800;
+}
+
+.cta-panel p {
+    color: rgba(255, 255, 255, 0.85);
+    max-width: 38rem;
+    margin: 0 auto 1.75rem;
+}
+
+.contact-card {
+    height: 100%;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.9rem;
+    background: #fff;
+    padding: 1.5rem;
+}
+
+.contact-card i {
+    color: var(--primary-color);
+    font-size: 1.35rem;
+}
+
+.contact-card h3 {
+    font-size: 0.95rem;
+    font-weight: 700;
+    margin: 0.6rem 0 0.25rem;
+}
+
+.contact-card p,
+.contact-card a {
+    margin-bottom: 0;
+    color: #475569;
+    font-size: 0.95rem;
+}
+
+.contact-form-card {
+    border: 1px solid #e2e8f0;
+    border-radius: 1rem;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+}
+
+.contact-form-card .card-header {
+    background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+    border: 0;
+    padding: 1.25rem 1.5rem;
+}
+
+.contact-form-card .card-body {
+    padding: 1.75rem;
+}
+
+.contact-form-card .form-control {
+    border-radius: 0.55rem;
+}
+
+.skip-link {
+    position: absolute;
+    left: -999px;
+    top: 0;
+    z-index: 10000;
+    padding: 0.6rem 1rem;
+    background: #1e3a8a;
+    color: #fff;
+    border-radius: 0 0 0.5rem 0;
+}
+
+.skip-link:focus {
+    left: 0;
+    color: #fff;
+}
+
+/* Anchored sections shouldn't hide under the sticky navbar. */
+#features,
+#about,
+#contact,
+#contacto {
+    scroll-margin-top: 5rem;
+}

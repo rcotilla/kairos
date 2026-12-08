@@ -1,10 +1,6 @@
-╔═══════════════════════════════════════════════════════════════╗
-║                                                               ║
-║   ✅ KAIROS - PLATAFORMA DE GESTIÓN DE PROCESOS DE GESTORÍA    ║
-║                                                               ║
-║   MVP Fase 1 - Gestión de Expedientes (Extranjería, Marcas)   ║
-║                                                               ║
-╚═══════════════════════════════════════════════════════════════╝
+# ✅ KAIROS - Software de gestión de la gestoría KAIROS
+
+**MVP Fase 1 - Gestión de Expedientes (Extranjería, Marcas)**
 
 🎯 RESUMEN DE LO REALIZADO
 ═══════════════════════════
@@ -334,7 +330,7 @@ Documentación: Ver README.md y archivos en docs/
 
 Tu proyecto KAIROS está completamente estructurado y listo para
 desarrollo. Sigue los pasos de instalación arriba y tendrás una
-plataforma Django profesional funcionando en minutos.
+aplicación Django profesional funcionando en minutos.
 
 ¿Necesitas ayuda con algo específico?
 Revisa README.md o ESTRUCTURA_PROYECTO.md para más detalles.
