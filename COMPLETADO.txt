@@ -186,11 +186,11 @@ Configuration:
 ═══════════════════════════════════════════════════════════════════
 
 OPCIÓN 1 - Automática:
-  cd /home/rolando/Documentos/Kairos
+  cd Kairos
   ./setup_complete.sh
 
 OPCIÓN 2 - Manual:
-  cd /home/rolando/Documentos/Kairos
+  cd Kairos
   source venv/bin/activate
   pip install -r requirements.txt
   cd backend
